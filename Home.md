@@ -41,13 +41,13 @@ mvn clean install
 
 See [the feature guide](wiki/Feature) for more info on getting started with the Spring feature.
 
-It is also possible just to use the agent to determine the configuration data for your Spring application, see [the agent guide](Agent.md) for that approach. Be aware that there are still bugs in the agent though and it can 'miss things' - resolving these misses can be tricky. We are working with the Graal team to ensure the agent gets fixed up.
+It is also possible just to use the agent to determine the configuration data for your Spring application, see [the agent guide](wiki/Agent) for that approach. Be aware that there are still bugs in the agent though and it can 'miss things' - resolving these misses can be tricky. We are working with the Graal team to ensure the agent gets fixed up.
 
 There is even a hybrid model where they feature and the agent are used together. Neither the feature or the agent are perfect, but sometimes they can nicely plug each others deficiencies! See [the hybrid guide](Hybrid.md).
 
 ## Contact us!
 
-Finally, just before you post that rant about it not working, please check the [troubleshooting guide](Troubleshooting.md) which is full of information on pitfalls, common problems and how to deal with them (via fixes/workarounds). 
+Finally, just before you post that rant about it not working, please check the [troubleshooting guide](wiki/Troubleshooting) which is full of information on pitfalls, common problems and how to deal with them (via fixes/workarounds). 
 We would love to hear about successes/failures you are having through the project issue tracker. There is the beginnings of an extension model that makes it easy to support areas of Spring the feature doesn't yet reach - if you are thinking about making a contribution here, see the [extension guide](ExtensionGuide.md). Please just be aware this is pre-1.0 and as such some of these options/extension APIs are still evolving and may change before it is finally considered done.
 
 Good luck!
