@@ -161,7 +161,7 @@ The important part is perhaps the `<buildArgs>..</buildArgs>` block showing the 
 
 *Note: see the `--no-server` option. Like a gradle daemon the server here is supposed to help accelerate subsequent builds. Unfortunately there is an [issue](https://github.com/oracle/graal/issues/1952) where the server causes different results to come out of the compilation, hence it is turned off here - in particular we have seen logging disappearing if using the server to aid compilation*
 
-The `-DremoveUnusedAutoconfig=true` is an option we can use to evaluate some of the Spring Boot conditions at image build time. For example `@ConditionalOnClass` - because native-image runs at a point when the full classpath is known, we can know for certain if a class is around. If it is not around then the auto configuration conditional on that class can be discarded and not have an impact on the image startup. More details on options are discussed [here](Options.md)
+The `-DremoveUnusedAutoconfig=true` is an option we can use to evaluate some of the Spring Boot conditions at image build time. For example `@ConditionalOnClass` - because native-image runs at a point when the full classpath is known, we can know for certain if a class is around. If it is not around then the auto configuration conditional on that class can be discarded and not have an impact on the image startup. More details on options are discussed [here](wiki/Options)
 
 #### add the feature and appropriate configuration dependencies
 
@@ -233,7 +233,7 @@ mvn -Pgraal clean package
 
 Did it build cleanly? If so the resultant executable will be in the `target` folder named after the `start-class` (in this case `com.example.restservice.RestServiceApplication`).
 
-Did it fail? See the [troubleshooting](Troubleshooting.md) page
+Did it fail? See the [troubleshooting](wiki/Troubleshooting) page
 
 ### Run it
 
@@ -248,9 +248,9 @@ INFO: Started RestServiceApplication in 0.084 seconds (JVM running for 0.087)
 ````
 See the startup time is <100ms, compared ~1500ms when starting the fat jar.
 
-Did your app run successfully? If so, great! If not, please see the [troubleshooting](Troubleshooting.md) page.
+Did your app run successfully? If so, great! If not, please see the [troubleshooting](wiki/Troubleshooting) page.
 
 
 ### Phew
 
-Hopefully that has given you a taste of the process of building native images. There is much more coming down the pipeline in Spring to optimize in all areas - smaller images, reduced memory usage, faster native image compilation. We are also working with Graal team in all the pitfall areas shown above - things across the board should only get better. If applying these techniques to your own application and having problems, see [troubleshooting](Troubleshooting.md).
+Hopefully that has given you a taste of the process of building native images. There is much more coming down the pipeline in Spring to optimize in all areas - smaller images, reduced memory usage, faster native image compilation. We are also working with Graal team in all the pitfall areas shown above - things across the board should only get better. If applying these techniques to your own application and having problems, see [troubleshooting](wiki/Troubleshooting).

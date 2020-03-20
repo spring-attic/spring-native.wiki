@@ -186,7 +186,7 @@ mvn -Pgraal clean package
 
 Did it build cleanly? If so the resultant executable will be in the `target` folder named after the `start-class` (in this case `com.example.restservice.RestServiceApplication`).
 
-Did it fail? See the [troubleshooting-compilation](troubleshooting-compilation) page. As of writing this step works.
+Did it fail? See the [troubleshooting](wiki/Troubleshooting) page. As of writing this step works.
 
 ### Run it
 
@@ -249,4 +249,4 @@ See the startup time is <100ms, compared ~1500ms when starting the fat jar.
 
 ### Phew
 
-Hopefully that has given you a taste of the process of building native images. There is much more coming down the pipeline in Spring to optimize in all areas - smaller images, reduced memory usage, faster native image compilation. We are also working with Graal team in all the pitfall areas shown above - things across the board should only get better. If applying these techniques to your own application and having problems, see the page covering [troubleshooting](Troubleshooting.md).
+Hopefully that has given you a taste of the process of building native images. There is much more coming down the pipeline in Spring to optimize in all areas - smaller images, reduced memory usage, faster native image compilation. We are also working with Graal team in all the pitfall areas shown above - things across the board should only get better. If applying these techniques to your own application and having problems, see the page covering [troubleshooting](wiki/Troubleshooting).
