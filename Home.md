@@ -39,7 +39,7 @@ git checkout extensible-configuration
 mvn clean install
 ```
 
-See link:Feature["the feature guide"] for more info on getting started with the Spring feature.
+See [the feature guide](wiki/Feature) for more info on getting started with the Spring feature.
 
 It is also possible just to use the agent to determine the configuration data for your Spring application, see [the agent guide](Agent.md) for that approach. Be aware that there are still bugs in the agent though and it can 'miss things' - resolving these misses can be tricky. We are working with the Graal team to ensure the agent gets fixed up.
 
