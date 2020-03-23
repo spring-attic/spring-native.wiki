@@ -6,31 +6,31 @@ These wiki pages will guide you through the various options for building GraalVM
 
 This involves compiling your application as normal and then running an extra native-image step that builds a self contained platform specific executable for that application. The executable should have a more predictable memory profile as well as fast startup.
 
-The key complexity in building a native image is that the image building process needs to be informed about what your application is going to do at runtime. The build process is attempting to consrtuct the most optimal image possible so tries to exclude anything not strictly required. However, it needs a few hints here and there sometimes so it can ensure it includes all necessary code/data in the image to satisfy the application runtime needs.
+The key complexity in building a native image is that the image building process needs to be informed about what your application is going to do at runtime. The build process attempts to construct the most optimal image possible and therefore tries to exclude anything not strictly required. However, it needs a few hints here and there sometimes so it can ensure it includes all necessary code/data in the image to satisfy the application runtime needs.
 
 For example:
 
-- If the application is going to reflect at runtime on some type/field/method/constructor, native-image must include the data to satisfy those reflection requests.
+- If the application is going to reflect at runtime on some type/field/method/constructor, the native image must include the data to satisfy those reflection requests.
 
 - If the application is going to load resources (like `application.properties`) they must be included in the image.
 
-- If the application is going to try and use proxies at runtime, these must be generated up front during the image build process and included in the image.
+- If the application is going to try to use proxies at runtime, these must be generated up front during the image build process and included in the image.
 
-- There can be a benefit to initializing classes when the image is built as opposed to when the resultant executable starts up. The image build process needs to be told which to initialize at build time vs at run time.
+- There can be a benefit to initializing classes when the image is built as opposed to when the resultant executable starts up. The image build process needs to be told which classes to initialize at build time vs at run time.
 
-There are two primary ways to communicate this information to the build process. Either via JSON files on the classpath, or via a feature (a GraalVM feature) that participates in the image build process and after analysing the application being compiled, calls API to register information about reflection/resources/proxies/etc.
+There are two primary ways to communicate this information to the build process. Either via JSON files on the classpath, or via a feature (a GraalVM feature) that participates in the image build process and after analyzing the application being compiled, calls APIs to register information about reflection/resources/proxies/etc.
 
 Some projects are starting to include the necessary JSON files in their default distributions (e.g. netty).
 
-Crafting these JSON files can be tricky, but they can actually be computed by using an agent that comes with GraalVM. Run the application and exercise all relevant codepaths (maybe via tests) with the agent attached and it will produce most of the configuration. The only part it will not compute is the initialization hints.
+Crafting these JSON files can be tricky, but they can actually be computed by using an agent that comes with GraalVM. Run the application and exercise all relevant code paths (maybe via tests) with the agent attached and it will produce most of the configuration. The only part it will not compute is the initialization hints.
 
 ## What about Spring?
 
-The `spring-graal-native` project represents a work-in-progress attempt at implementing a GraalVM feature. This feature will examine the Spring Boot application being built and tell the image build process about it. The feature understands how Spring is implemented and so from examining what auto configuration is defined on the classpath, which components are defined, etc, it knows what to grant reflective access to and what to generate proxies for.
+The `spring-graal-native` project represents a work-in-progress attempt at implementing a GraalVM feature. This feature will examine the Spring Boot application being built and tell the image build process about it. The feature understands how Spring is implemented and so from examining what auto configuration is defined on the classpath, which components are defined, etc., it knows what to grant reflective access to and what to generate proxies for.
 
-The feature is a work-in-progress - there are numerous sample projects for which it works, as can be seen in the samples folder within the project, but does that mean it will work on the first thing you try it on? That is not guaranteed. When things don't work (notice that doesn't say *if*) don't panic, there are multiple ways to proceed and this wiki will cover those.
+The feature is a work in progress: there are numerous sample projects for which it works, as can be seen in the samples folder within the project, but does that mean it will work on the first thing you try it on? That is not guaranteed. When things don't work (notice that doesn't say *if*) don't panic, there are multiple ways to proceed, and this wiki will cover those.
 
-*NOTE: currently the snapshots of the feature are not published to maven, so to follow the other pages on using the feature/agent you will need to clone the spring-graal-native project and build it into your local maven, something like this:*
+*NOTE: currently the snapshots of the feature are not published to maven, so to follow the other pages on using the feature/agent you will need to clone the `spring-graal-native` project and build it into your local maven repository, something like this:*
 
 ```
 git clone https://github.com/spring-projects-experimental/spring-graal-native
@@ -39,16 +39,17 @@ git checkout extensible-configuration
 mvn clean install
 ```
 
-See [the feature guide](wiki/Feature) for more info on getting started with the Spring feature.
+See [the feature guide](wiki/Feature) for more information on getting started with the Spring feature.
 
-It is also possible just to use the agent to determine the configuration data for your Spring application, see [the agent guide](wiki/Agent) for that approach. Be aware that there are still bugs in the agent though and it can 'miss things' - resolving these misses can be tricky. We are working with the Graal team to ensure the agent gets fixed up.
+It is also possible just to use the agent to determine the configuration data for your Spring application, see [the agent guide](wiki/Agent) for that approach. Be aware that there are still bugs in the agent though, and it can 'miss things' - resolving these misses can be tricky. We are working with the GraalVM team to ensure the agent gets fixed up.
 
-There is even a hybrid model where they feature and the agent are used together. Neither the feature or the agent are perfect, but sometimes they can nicely plug each others deficiencies! See [the hybrid guide](Hybrid.md).
+There is even a hybrid model where the feature and the agent are used together. Neither the feature nor the agent are perfect, but sometimes they can nicely complement each others deficiencies! See [the hybrid guide](Hybrid.md).
 
 ## Contact us!
 
-Finally, just before you post that rant about it not working, please check the [troubleshooting guide](wiki/Troubleshooting) which is full of information on pitfalls, common problems and how to deal with them (via fixes/workarounds). 
-We would love to hear about successes/failures you are having through the project issue tracker. There is the beginnings of an extension model that makes it easy to support areas of Spring the feature doesn't yet reach - if you are thinking about making a contribution here, see the [extension guide](ExtensionGuide.md). Please just be aware this is pre-1.0 and as such some of these options/extension APIs are still evolving and may change before it is finally considered done.
+Finally, just before you post that rant about it not working, please check the [troubleshooting guide](wiki/Troubleshooting) which is full of information on pitfalls, common problems, and how to deal with them (via fixes/workarounds). 
+
+We would love to hear about successes/failures you are having through the project issue tracker. Work has been started on an extension model that makes it easy to support areas of Spring the feature doesn't yet reach. If you are thinking about making a contribution here, see the [extension guide](ExtensionGuide.md). Please just be aware this is pre-1.0 and as such some of these options/extension APIs are still evolving and may change before it is finally considered done.
 
 Good luck!
 
