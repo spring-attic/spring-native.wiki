@@ -4,6 +4,8 @@ We are experimenting with extension models as you will see if you look in the `s
 
 What the configuration module is trying to achieve is tie the access to certain types to the Spring configuration that needs them. Then for any given application, if we know the likely active configurations, we can expose only the types most likely to be needed.
 
+This page will walk through the structure of this hint data and should make and finish with how to add more configuration for areas we haven't looked at yet. Perhaps you want to work on one and submit it as a PR.
+
 ## Hints
 
 So the giant .json file the feature project used to include has been decomposed into lots of `@NativeImageHint` annotations. Each of these hints specifies a set of types that need accessibility, what kind of accessibility is needed and optionally a trigger.
@@ -57,6 +59,16 @@ In the `spring-boot-graal-configuration` there are numerous package names that l
 
 Notice no access specified here - there is a default access of *everything* - all methods, fields, constructors will be reflectively accessible and the .class bytes will be loadable as a resource.
 
+
+## Contributing new hints
+
+The typical approach is:
+
+- Notice an error if your application when you try to build it or run it - either a classnotfound, methodnotfound or something similar. If you are using a piece of Spring we don't have a sample for, this is likely to happen.
+- Try to determine which configuration classes are giving rise to the need for that reflective access to occur. Usually I do a few search for references to the type that is missing and it guides me to the configuration.
+- If there is already a NativeImageConfiguration implementation for that configuration, augment it with the extra type info. If there isn't then create one and attach a `@NativeImageHint` to it identifying the triggering configuration and the classes that need to be exposed, set the accessibility in the annotation too (in the @TypeInfo). It is possible more dependencies may need adding to the configuration project to allow the direct class references, that is OK, just ensure they are provided scope. Ensure if adding a new NativeImageConfiguration that the META-INF/services/* file is updated to reference your new implementation.
+
+
 ## Is this the way?
 
 As we play around with this to determine suitability, there are a number of pros and cons we are thinking through:
@@ -75,3 +87,4 @@ Cons:
 - Looks like split packages which isn't nice.
 
 So it is an experiment, I'm sure we'll refactor a few times more before we're done.
+
