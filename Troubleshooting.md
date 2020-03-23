@@ -9,6 +9,11 @@ The Spring team is actively working with the Graal team on issues, those current
 
 ## native-image is failing
 
+### out of memory when building the native image
+
+native-image consumes a lot of RAM. We have most success on 32G RAM desktop machines. 16G is possible for smaller samples but 8G machines are likely to hit problems more often.
+
+
 ### Weird crash
 
 

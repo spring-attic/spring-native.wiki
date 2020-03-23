@@ -218,7 +218,7 @@ Caused by: java.util.MissingResourceException:
 
 Let's add that `-H:IncludeResourceBundles=javax.servlet.LocalStrings` to pom.xml `<buildArgs>`, and recompile again.
 
-Now it fails with (I promise we are nearly there):
+Now it might launch but on curling to the endpoint `curl http://localhost:8080/greeting` it will show:
 
 ```
 Caused by: java.lang.ClassNotFoundException: 
