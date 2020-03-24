@@ -38,7 +38,6 @@ The feature is a work in progress: there are numerous sample projects for which 
 ```
 git clone https://github.com/spring-projects-experimental/spring-graal-native
 cd spring-graal-native
-git checkout extensible-configuration
 mvn clean install
 ```
 
