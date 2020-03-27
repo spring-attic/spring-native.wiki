@@ -153,7 +153,7 @@ mkdir -p src/main/resources/META-INF/native-image
 
 ```
 mvn clean package
-java -jar -agentlib:native-image-agent=config-output-dir=src/main/resources/META-INF/native-image \
+java -agentlib:native-image-agent=config-output-dir=src/main/resources/META-INF/native-image \
   -jar target/rest-service-0.0.1-SNAPSHOT.jar
 ```
 
