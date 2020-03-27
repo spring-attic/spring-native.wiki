@@ -1,4 +1,24 @@
-The behaviour of the feature can be tweaked via options. These are passed via `-Dkey=value` settings on the `native-image` direct invocation or via the `<buildArgs>..</buildArgs>` block when invoking via maven. The current options are:
+The behaviour of GraalVM native can be tweaked via options. These are passed to `native-image` as command line parameters, in a `META-INF/native-image/native-image.properties` file with an `Arg` key or via the `<buildArgs>..</buildArgs>` block when invoking via maven.
+
+## Options recommended by default
+
+- `--no-server` means do not use image-build server which can be sometimes unreliable.
+
+- `--initialize-at-build-time` by default initialize classes at build time.
+
+- `--verbose` makes image building output more verbose.
+
+- `--no-fallback` enforce native image only runtime and disable fallback on regular JVM
+
+- `-H:+ReportExceptionStackTraces`
+
+- `--allow-incomplete-classpath` allows image building with an incomplete class path and reports type resolution errors at run time when they are accessed the first time, instead of during image building.
+
+- `--report-unsupported-elements-at-runtime` reports usage of unsupported methods and fields at run time when they are accessed the first time, instead of as an error during image building.
+
+## Feature options
+
+The current options are:
 
 - `-DremoveUnusedAutoconfig=true` removes unused configurations, enabling faster compilation and smaller executables.
 
@@ -11,3 +31,9 @@ The behaviour of the feature can be tweaked via options. These are passed via `-
 - `-DremoveYamlSupport=true` removes Yaml support from Spring Boot, enabling faster compilation and smaller executables.
 
 - `-DdumpConfig=/tmp/dump.txt` dumps the configuration to the specified file.
+
+## Optional options
+
+- `--enable-all-security-services` required for HTTPS and crypto.
+
+- `--static` builds a statically linked executable, useful to deploy on a `FROM scratch` Docker image.
