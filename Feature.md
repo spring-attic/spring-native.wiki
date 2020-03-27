@@ -21,13 +21,11 @@ You may already be ready to go with your own project.
 
 ### Update the `pom.xml`
 
-// TODO will need to add repositories when feature/configuration released if not pulling in version locally mvn installed
-
 #### ensure the project is using a recent version of boot
 
 The project ought to be on at least Spring Boot 2.2.0 or later. There are features that have gone into Spring to make it more friendly to native-image compilation (and more will follow).
 
-The project being modified here is currently on Boot 2.2.2.RELEASE which should be fine. If possible upgrade to 2.3.0.M2 because that contains even further enhancements and is what we'll use here.
+The project being modified here is currently on Boot 2.2.2.RELEASE which should be fine. If possible upgrade to 2.3.0.M3 because that contains even further enhancements and is what we'll use here.
 
 If using a milestone (or snapshot) of boot, these repositories will need adding to the `pom.xml` too:
 
