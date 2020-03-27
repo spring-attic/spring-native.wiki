@@ -31,14 +31,6 @@ The `spring-graal-native` project represents a work-in-progress attempt at imple
 
 The feature is a work in progress: there are numerous sample projects for which it works, as can be seen in the samples folder within the project ([read more about the samples here](wiki/Samples.md)), but does that mean it will work on the first thing you try it on? That is not guaranteed. When things don't work (notice that doesn't say *if*) don't panic, there are multiple ways to proceed, and this wiki will cover those.
 
-*NOTE: currently the snapshots of the spring-graal-native feature are not published to maven, so to follow the other pages on using the feature/agent you will need to clone the `spring-graal-native` project and build it into your local maven repository, something like this:*
-
-```
-git clone https://github.com/spring-projects-experimental/spring-graal-native
-cd spring-graal-native
-mvn clean install
-```
-
 See [the feature guide](wiki/Feature) for more information on getting started with the Spring feature, including a full walkthrough with example.
 
 It is also possible just to use the GraalVM supplied agent to determine the configuration data for your Spring application, see [the agent guide](wiki/Agent) for that approach. Be aware that there are still bugs in the agent though, and it can 'miss things' - resolving these misses can be tricky. We are working with the GraalVM team to ensure issues are fixed up.
