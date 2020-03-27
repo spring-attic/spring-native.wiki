@@ -1,5 +1,3 @@
-# Troubleshooting
-
 Whilst trying to build native images various things can go wrong, either at image build time or at runtime when attempting to launch the built image. Usually the problem is a lack of configuration - GraalVM native-image wasn't told about the application intending to reflectively call something or load a resource. But there can also be more serious problems, native-image crashing or the application using a third party library that includes code not compatible with native-image.
 
 This page will explore some of the errors that can encountered and any fixes or workarounds possible.  The two main sections of this page are problems at image build time and problems at image runtime.
