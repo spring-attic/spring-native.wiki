@@ -1,6 +1,3 @@
-
-# Samples 
-
 There are numerous samples in the `spring-graal-native-samples` subfolder of the root project. These show the feature in use with different technologies.
 
 The samples don't all currently use maven. Instead they are built for us to play around with a little more easily. Each includes a `build.sh` script which (java) builds the app, then calls the `compile.sh` script to run the native-image process then a `verify.sh` script is used to check the built image works.
