@@ -1,5 +1,3 @@
-# Options
-
 The behaviour of the feature can be tweaked via options. These are passed via `-Dkey=value` settings on the `native-image` direct invocation or via the `<buildArgs>..</buildArgs>` block when invoking via maven. The current options are:
 
 - `-DremoveUnusedAutoconfig=true` removes unused configurations, enabling faster compilation and smaller executables.
