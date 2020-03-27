@@ -8,20 +8,7 @@ This page will walkthrough using the agent to compute the configuration data and
 
 ### Download and install GraalVM
 
-Although the native-image build is going to be invoked via maven, the agent is shipped with GraalVM and we need to install it. Grab the 20.0.0 release of GraalVM from [here](https://github.com/graalvm/graalvm-ce-builds/releases) - notice there are Java8 and Java11 versions available. Although either should work we have had more issues with the Java11 one, so playing it safe would be selecting the Java8 version.
-
-Install it and set `JAVA_HOME` and `PATH` to point at the home directory within. For example:
-
-```
-export JAVA_HOME=/Users/me/installs/graalvm-ce-java8-20.0.0/Contents/Home
-export PATH=$JAVA_HOME/bin:$PATH
-```
-
-Finally run this command to install the extra native-image bits and pieces into that JDK (including the agent):
-
-```
-gu install native-image
-```
+Although the native-image build is going to be invoked via maven, the agent is shipped with GraalVM and we need to install it by following [these instructions](https://github.com/spring-projects-experimental/spring-graal-native#install-graalvm-native). Notice there are Java8 and Java11 versions available. Although either should work we have had more issues with the Java11 one, so playing it safe would be selecting the Java8 version.
 
 ### Setup the sample project
 
