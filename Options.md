@@ -32,6 +32,8 @@ The current options are:
 
 - `-DdumpConfig=/tmp/dump.txt` dumps the configuration to the specified file.
 
+- `-DmissingSelectorHints=warning` switches the feature from a hard error for missing hints to a warning. See the troubleshooting [entry](https://github.com/spring-projects-experimental/spring-graal-native/wiki/Troubleshooting#no-access-hint-found-for-import-selector-xxx) for more details on this.
+
 ## Optional options
 
 - `--enable-all-security-services` required for HTTPS and crypto.
