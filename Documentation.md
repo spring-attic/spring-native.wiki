@@ -1,5 +1,3 @@
-Welcome to the spring-graal-native wiki!
-
 ## Introduction
 
 These wiki pages will guide you through the various options for building GraalVM native-images for your Spring Boot applications.
