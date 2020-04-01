@@ -20,19 +20,19 @@ The behaviour of GraalVM native can be tweaked via options. These are passed to 
 
 The current options are:
 
-- `-DremoveUnusedAutoconfig=true` removes unused configurations, enabling faster compilation and smaller executables.
+- `-Dspring.graal.remove-unused-autoconfig=true` removes unused configurations, enabling faster compilation and smaller executables.
 
-- `-Dmode=initialization-only` flips the feature into a lightweight mode that only supplies substitutions and initialization configuration. It will no longer set reflection, resource or proxy data - relying on the project to supply that. This is a good mode for the feature when using the GraalVM agent to  compute the project configuration as discussed [here](wiki/Agent).
+- `-Dspring.graal.mode=initialization-only` flips the feature into a lightweight mode that only supplies substitutions and initialization configuration. It will no longer set reflection, resource or proxy data - relying on the project to supply that. This is a good mode for the feature when using the GraalVM agent to  compute the project configuration as discussed [here](wiki/Agent).
 
-- `-Dverbose=true` outputs lots of information about the feature behaviour as it processes auto configuration and chooses which to include.
+- `-Dspring.graal.verbose=true` outputs lots of information about the feature behaviour as it processes auto configuration and chooses which to include.
 
-- `-DavoidLogback=true` avoids Logback configuration.
+- `-Dspring.graal.skip-logback=true` skips Logback configuration.
 
-- `-DremoveYamlSupport=true` removes Yaml support from Spring Boot, enabling faster compilation and smaller executables.
+- `-Dspring.graal.skip-yaml=true` skips Yaml support from Spring Boot, enabling faster compilation and smaller executables.
 
-- `-DdumpConfig=/tmp/dump.txt` dumps the configuration to the specified file.
+- `-Dspring.graal.dump-config=/tmp/dump.txt` dumps the configuration to the specified file.
 
-- `-DmissingSelectorHints=warning` switches the feature from a hard error for missing hints to a warning. See the troubleshooting [entry](https://github.com/spring-projects-experimental/spring-graal-native/wiki/Troubleshooting#no-access-hint-found-for-import-selector-xxx) for more details on this.
+- `-Dspring.graal.missing-selector-hints=warning` switches the feature from a hard error for missing hints to a warning. See the troubleshooting [entry](https://github.com/spring-projects-experimental/spring-graal-native/wiki/Troubleshooting#no-access-hint-found-for-import-selector-xxx) for more details on this.
 
 ## Optional options
 
