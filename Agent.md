@@ -22,13 +22,11 @@ cd gs-rest-service/complete
 
 ### Update the `pom.xml`
 
-// TODO will need to add repositories if not pulling in version locally mvn installed
-
 #### ensure the project is using a recent version of boot
 
 The agent isn't perfect currently and still seems to miss some things (we are working with the GraalVM team to ensure it gets fixed up). In very recent versions of Spring Boot some reflective loads were refactored into something the agent is able to find. For this reason, try to upgrade your project to Spring Boot 2.3.0.M2. If that is not possible, you may be able to try the agent from a recent dev build of Graal with the experimental flag documented [in this github comment](https://github.com/oracle/graal/issues/1940#issuecomment-583410407) - this bug was to address the problem of the agent not catching all kinds of reflective class loading.
 
-In our case here the project will be simply be updated to 2.3.0.M2.
+In our case here the project will be simply be updated to 2.3.0.M3.
 
 #### add the maven plugin
 
@@ -45,7 +43,7 @@ GraalVM provides a [maven plugin](https://www.graalvm.org/docs/reference-manual/
           <artifactId>native-image-maven-plugin</artifactId>
           <version>20.0.0</version>
           <configuration>
-            <buildArgs>-Dmode=initialization-only --no-fallback --allow-incomplete-classpath --report-unsupported-elements-at-runtime -H:+ReportExceptionStackTraces --no-server</buildArgs>
+            <buildArgs>-Dspring.graal.mode=initialization-only --no-fallback --allow-incomplete-classpath --report-unsupported-elements-at-runtime -H:+ReportExceptionStackTraces --no-server</buildArgs>
           </configuration>
           <executions>
             <execution>
@@ -70,7 +68,21 @@ The important part is perhaps the `<buildArgs>..</buildArgs>` block showing the 
 
 *Note: see the `--no-server` option. Like a gradle daemon the server here is supposed to help accelerate subsequent builds. Unfortunately there is an [issue](https://github.com/oracle/graal/issues/1952) where the server causes different results to come out of the compilation, hence it is turned off here - in particular we have seen logging disappearing if using the server to aid compilation*
 
-#### add the feature and appropriate configuration dependencies
+#### Add the repository for `spring-graal-native`
+
+If necessary, add the repository for the `spring-graal-native` dependency.
+```
+<repositories>
+	<!-- ... -->
+	<repository>
+		<id>spring-snapshot</id>
+		<name>Spring Snapshots</name>
+		<url>https://repo.spring.io/snapshot</url>
+	</repository>
+</repositories>
+```
+
+#### Add the feature and appropriate configuration dependencies
 
 ```
 <dependency>
@@ -80,14 +92,14 @@ The important part is perhaps the `<buildArgs>..</buildArgs>` block showing the 
 
 <dependency>
     <groupId>org.springframework.experimental</groupId>
-    <artifactId>spring-graal-native-feature</artifactId>
+    <artifactId>spring-graal-native</artifactId>
     <version>0.6.0.BUILD-SNAPSHOT</version>
 </dependency>
 ```
 
 - The `spring-context-indexer` has been in Spring for a while. In a native-image all notion of classpath is lost so it is not possible to explore the classpath to find components at runtime. The indexer actually produces a list of components at Java compile time and captures it in a `spring.components` file in the built application. If Spring starts and finds this file, it uses it instead of attempting to explore the classpath. The indexer can be used for this whether building a native image or just running your application as a standard Java app.
 
-- Why do we need `spring-graal-native-feature`?  This will be discussed in more detail below but basically the feature is being used in a lightweight mode here where it is not providing all the configuration, it is only providing the initialization configuration. That is because the agent does not compute this information.
+- Why do we need `spring-graal-native`?  This will be discussed in more detail below but basically the feature is being used in a lightweight mode here where it is not providing all the configuration, it is only providing the initialization configuration. That is because the agent does not compute this information.
 
 #### Set the start-class
 
