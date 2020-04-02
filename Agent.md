@@ -22,11 +22,30 @@ cd gs-rest-service/complete
 
 ### Update the `pom.xml`
 
-#### ensure the project is using a recent version of boot
+#### Ensure the project is using a supported version of Spring Boot
 
-The agent isn't perfect currently and still seems to miss some things (we are working with the GraalVM team to ensure it gets fixed up). In very recent versions of Spring Boot some reflective loads were refactored into something the agent is able to find. For this reason, try to upgrade your project to Spring Boot 2.3.0.M2. If that is not possible, you may be able to try the agent from a recent dev build of Graal with the experimental flag documented [in this github comment](https://github.com/oracle/graal/issues/1940#issuecomment-583410407) - this bug was to address the problem of the agent not catching all kinds of reflective class loading.
+Upgrade the project to Spring Boot `2.3.0.M3`.
 
-In our case here the project will be simply be updated to 2.3.0.M3.
+If using a milestone (or snapshot) of boot, these repositories will need adding to the `pom.xml` too:
+
+```
+   <pluginRepositories>
+        <!-- ... -->
+        <pluginRepository>
+            <id>spring-milestone</id>
+            <name>Spring Milestone</name>
+            <url>https://repo.spring.io/milestone</url>
+        </pluginRepository>
+    </pluginRepositories>
+    <repositories>
+        <!-- ... -->
+        <repository>
+            <id>spring-milestone</id>
+            <name>Spring Milestone</name>
+            <url>https://repo.spring.io/milestone</url>
+        </repository>
+    </repositories>
+```
 
 #### add the maven plugin
 
