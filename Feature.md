@@ -18,10 +18,9 @@ cd gs-rest-service/complete
 
 You may already be ready to go with your own project.
 
-
 ### Update the `pom.xml`
 
-#### ensure the project is using a recent version of boot
+#### Ensure the project is using a supported version of Spring Boot
 
 Upgrade the project to Spring Boot `2.3.0.M3`.
 
@@ -29,74 +28,24 @@ If using a milestone (or snapshot) of boot, these repositories will need adding 
 
 ```
    <pluginRepositories>
-        <pluginRepository>
-            <id>central</id>
-            <url>https://repo.maven.apache.org/maven2</url>
-            <snapshots>
-                <enabled>false</enabled>
-            </snapshots>
-        </pluginRepository>
-        <pluginRepository>
-            <id>spring-release</id>
-            <name>Spring release</name>
-            <url>https://repo.spring.io/release</url>
-            <snapshots>
-                <enabled>false</enabled>
-            </snapshots>
-        </pluginRepository>
-        <pluginRepository>
-            <id>spring-snapshot</id>
-            <name>Spring Snapshots</name>
-            <url>https://repo.spring.io/snapshot</url>
-            <snapshots>
-                <enabled>true</enabled>
-            </snapshots>
-        </pluginRepository>
+        <!-- ... -->
         <pluginRepository>
             <id>spring-milestone</id>
             <name>Spring Milestone</name>
             <url>https://repo.spring.io/milestone</url>
-            <snapshots>
-                <enabled>false</enabled>
-            </snapshots>
         </pluginRepository>
     </pluginRepositories>
     <repositories>
-        <repository>
-            <id>central</id>
-            <url>https://repo.maven.apache.org/maven2</url>
-            <snapshots>
-                <enabled>false</enabled>
-            </snapshots>
-        </repository>
-        <repository>
-            <id>spring-release</id>
-            <name>Spring release</name>
-            <url>https://repo.spring.io/release</url>
-            <snapshots>
-                <enabled>false</enabled>
-            </snapshots>
-        </repository>
-        <repository>
-            <id>spring-snapshot</id>
-            <name>Spring Snapshots</name>
-            <url>https://repo.spring.io/snapshot</url>
-            <snapshots>
-                <enabled>true</enabled>
-            </snapshots>
-        </repository>
+        <!-- ... -->
         <repository>
             <id>spring-milestone</id>
             <name>Spring Milestone</name>
             <url>https://repo.spring.io/milestone</url>
-            <snapshots>
-                <enabled>false</enabled>
-            </snapshots>
         </repository>
     </repositories>
 ```
 
-#### add the maven plugin
+#### Add the maven plugin
 
 GraalVM provides a [maven plugin](https://www.graalvm.org/docs/reference-manual/native-image/#integration-with-maven) that we are going to bring in here. Paste this XML into the pom - we will use it later to invoke the native image build.
 
@@ -152,7 +101,7 @@ If necessary, add the repository for the `spring-graal-native` dependency.
 </repositories>
 ```
 
-#### add the appropriate dependencies
+#### Add the appropriate dependencies
 
 ```
 <dependency>
