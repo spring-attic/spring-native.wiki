@@ -23,9 +23,7 @@ You may already be ready to go with your own project.
 
 #### ensure the project is using a recent version of boot
 
-The project ought to be on at least Spring Boot 2.2.0 or later. There are features that have gone into Spring to make it more friendly to native-image compilation (and more will follow).
-
-The project being modified here is currently on Boot 2.2.2.RELEASE which should be fine. If possible upgrade to 2.3.0.M3 because that contains even further enhancements and is what we'll use here.
+Upgrade the project to Spring Boot `2.3.0.M3`.
 
 If using a milestone (or snapshot) of boot, these repositories will need adding to the `pom.xml` too:
 
@@ -113,7 +111,7 @@ GraalVM provides a [maven plugin](https://www.graalvm.org/docs/reference-manual/
           <artifactId>native-image-maven-plugin</artifactId>
           <version>20.0.0</version>
           <configuration>
-            <buildArgs>-DremoveUnusedAutoconfig=true --no-fallback --allow-incomplete-classpath --report-unsupported-elements-at-runtime -H:+ReportExceptionStackTraces --no-server</buildArgs>
+            <buildArgs>-Dspring.graal.remove-unused-autoconfig=true --no-fallback --allow-incomplete-classpath --report-unsupported-elements-at-runtime -H:+ReportExceptionStackTraces --no-server</buildArgs>
           </configuration>
           <executions>
             <execution>
@@ -134,24 +132,32 @@ GraalVM provides a [maven plugin](https://www.graalvm.org/docs/reference-manual/
 </profiles>
 ```
 
-The important part is perhaps the `<buildArgs>..</buildArgs>` block showing the options we are passing to the native-image operation and the spring-graal-native feature. Those prefixed `-D` are aimed at the feature.
+The important part is perhaps the `<buildArgs>..</buildArgs>` block showing the options we are passing to the native-image operation and the `spring-graal-native` feature. Those prefixed `-D` are aimed at the feature.
 
 *Note: see the `--no-server` option. Like a gradle daemon the server here is supposed to help accelerate subsequent builds. Unfortunately there is an [issue](https://github.com/oracle/graal/issues/1952) where the server causes different results to come out of the compilation, hence it is turned off here - in particular we have seen logging disappearing if using the server to aid compilation*
 
-The `-DremoveUnusedAutoconfig=true` is an option we can use to evaluate some of the Spring Boot conditions at image build time. For example `@ConditionalOnClass` - because native-image runs at a point when the full classpath is known, we can know for certain if a class is around. If it is not around then the auto configuration conditional on that class can be discarded and not have an impact on the image startup. More details on options are discussed [here](wiki/Options)
+The `-Dspring.graal.remove-unused-autoconfig=true` is an option we can use to evaluate some of the Spring Boot conditions at image build time. For example `@ConditionalOnClass` - because native-image runs at a point when the full classpath is known, we can know for certain if a class is around. If it is not around then the auto configuration conditional on that class can be discarded and not have an impact on the image startup. More details on options are discussed [here](wiki/Options)
 
-#### add the feature and appropriate configuration dependencies
+#### Add the repository for `spring-graal-native`
+
+If necessary, add the repository for the `spring-graal-native` dependency.
+```
+<repositories>
+	<!-- ... -->
+	<repository>
+		<id>spring-snapshot</id>
+		<name>Spring Snapshots</name>
+		<url>https://repo.spring.io/snapshot</url>
+	</repository>
+</repositories>
+```
+
+#### add the appropriate dependencies
 
 ```
 <dependency>
     <groupId>org.springframework.experimental</groupId>
-    <artifactId>spring-graal-native-feature</artifactId>
-    <version>0.6.0.BUILD-SNAPSHOT</version>
-</dependency>
-
-<dependency>
-    <groupId>org.springframework.experimental</groupId>
-    <artifactId>spring-graal-native-configuration</artifactId>
+    <artifactId>spring-graal-native</artifactId>
     <version>0.6.0.BUILD-SNAPSHOT</version>
 </dependency>
 
@@ -161,10 +167,9 @@ The `-DremoveUnusedAutoconfig=true` is an option we can use to evaluate some of 
 </dependency>
 ```
 
-
 - The `spring-context-indexer` has been in Spring for a while. In a native-image all notion of classpath is lost so it is not possible to explore the classpath to find components at runtime. The indexer actually produces a list of components at Java compile time and captures it in a `spring.components` file in the built application. If Spring starts and finds this file, it uses it instead of attempting to explore the classpath. The indexer can be used for this whether building a native image or just running your application as a standard Java app.
 
-- What is `spring-graal-native-configuration`? The spring-graal-native-feature behaviour is partially driven by hints for any reflective/resource accesses that are not obvious from what it can see in the Spring application being built into a native image. The `spring-graal-native-configuration` is once such source of hints. Capturing what needs to be reflectively accessible or loadable as resources that is not obvious from a basic analysis of the application.
+- What is `spring-graal-native`? The `spring-graal-native` behaviour is partially driven by hints for any reflective/resource accesses that are not obvious from what it can see in the Spring application being built into a native image. Such hints are included in `spring-graal-native` as well. Capturing what needs to be reflectively accessible or loadable as resources that is not obvious from a basic analysis of the application.
 
 #### Set the start-class
 
