@@ -61,7 +61,7 @@ GraalVM provides a [maven plugin](https://www.graalvm.org/docs/reference-manual/
           <artifactId>native-image-maven-plugin</artifactId>
           <version>20.0.0</version>
           <configuration>
-            <buildArgs>-DremoveUnusedAutoconfig=true --no-fallback --allow-incomplete-classpath --report-unsupported-elements-at-runtime -H:+ReportExceptionStackTraces --no-server</buildArgs>
+            <buildArgs>-Dspring.graal.remove-unused-autoconfig=true --no-fallback --allow-incomplete-classpath --report-unsupported-elements-at-runtime -H:+ReportExceptionStackTraces --no-server</buildArgs>
           </configuration>
           <executions>
             <execution>
@@ -86,7 +86,7 @@ The important part is perhaps the `<buildArgs>..</buildArgs>` block showing the 
 
 *Note: see the `--no-server` option. Like a gradle daemon the server here is supposed to help accelerate subsequent builds. Unfortunately there is an [issue](https://github.com/oracle/graal/issues/1952) where the server causes different results to come out of the compilation, hence it is turned off here - in particular we have seen logging disappearing if using the server to aid compilation*
 
-The `-DremoveUnusedAutoconfig=true` is an option we can use to evaluate some of the Spring Boot conditions at image build time. For example `@ConditionalOnClass` - because native-image runs at a point when the full classpath is known, we can know for certain if a class is around. If it is not around then the auto configuration conditional on that class can be discarded and not have an impact on the image startup. More details on options are discussed [here](wiki/Options)
+The `-Dspring.graal.remove-unused-autoconfig=true` is an option we can use to evaluate some of the Spring Boot conditions at image build time. For example `@ConditionalOnClass` - because native-image runs at a point when the full classpath is known, we can know for certain if a class is around. If it is not around then the auto configuration conditional on that class can be discarded and not have an impact on the image startup. More details on options are discussed [here](wiki/Options)
 
 #### add the feature and appropriate configuration dependencies
 
