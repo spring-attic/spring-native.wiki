@@ -1,6 +1,8 @@
 The behaviour of GraalVM native can be tweaked via options. These are passed to `native-image` as command line parameters, in a `META-INF/native-image/native-image.properties` file with an `Arg` key or via the `<buildArgs>..</buildArgs>` block when invoking via maven.
 
-## Options enabled by default
+## GraalVM options
+
+### Options enabled by default
 
 These options are enabled by default when using `spring-graal-native` since they are mandatory to make Spring application working when compiled as GraalVM native images.
 
@@ -8,17 +10,19 @@ These options are enabled by default when using `spring-graal-native` since they
 
 - `--report-unsupported-elements-at-runtime` reports usage of unsupported methods and fields at run time when they are accessed the first time, instead of as an error during image building.
 
-## Options recommended by default
+### Options recommended by default
 
 - `--no-server` means do not use image-build server which can be sometimes unreliable.
-
-- `--initialize-at-build-time` by default initialize classes at build time.
 
 - `--verbose` makes image building output more verbose.
 
 - `--no-fallback` enforce native image only runtime and disable fallback on regular JVM
 
 - `-H:+ReportExceptionStackTraces`
+
+### Other options
+
+- `--initialize-at-build-time` by default initialize classes at build time. Currently (hopefully temporarily) required for Netty based application, but not recommended for other kind of application since it can trigger compatibility issues especially regarding to logging and static fields. See [this issue](https://github.com/spring-projects-experimental/spring-graal-native/issues/8) for more details. 
 
 ## Feature options
 
