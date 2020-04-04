@@ -1,5 +1,10 @@
 The behaviour of GraalVM native can be tweaked via options. These are passed to `native-image` as command line parameters, in a `META-INF/native-image/native-image.properties` file with an `Arg` key or via the `<buildArgs>..</buildArgs>` block when invoking via maven.
 
+## Options enabled by default
+
+These options are enabled by default when using `spring-graal-native` since they are mandatory to make Spring application working when compiled as GraalVM native images.
+
+
 ## Options recommended by default
 
 - `--no-server` means do not use image-build server which can be sometimes unreliable.
@@ -11,10 +16,6 @@ The behaviour of GraalVM native can be tweaked via options. These are passed to 
 - `--no-fallback` enforce native image only runtime and disable fallback on regular JVM
 
 - `-H:+ReportExceptionStackTraces`
-
-- `--allow-incomplete-classpath` allows image building with an incomplete class path and reports type resolution errors at run time when they are accessed the first time, instead of during image building.
-
-- `--report-unsupported-elements-at-runtime` reports usage of unsupported methods and fields at run time when they are accessed the first time, instead of as an error during image building.
 
 ## Feature options
 
