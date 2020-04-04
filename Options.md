@@ -4,6 +4,9 @@ The behaviour of GraalVM native can be tweaked via options. These are passed to 
 
 These options are enabled by default when using `spring-graal-native` since they are mandatory to make Spring application working when compiled as GraalVM native images.
 
+- `--allow-incomplete-classpath` allows image building with an incomplete class path and reports type resolution errors at run time when they are accessed the first time, instead of during image building.
+
+- `--report-unsupported-elements-at-runtime` reports usage of unsupported methods and fields at run time when they are accessed the first time, instead of as an error during image building.
 
 ## Options recommended by default
 
