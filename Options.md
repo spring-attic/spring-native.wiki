@@ -24,6 +24,8 @@ These options are enabled by default when using `spring-graal-native` since they
 
 - `--initialize-at-build-time` without any class or package specified initialize classes by default at build time. Currently (hopefully temporarily) required for Netty based application, but not recommended for other kind of application since it can trigger compatibility issues especially regarding to logging and static fields. See [this issue](https://github.com/spring-projects-experimental/spring-graal-native/issues/8) for more details. It can be used with specific classes or package specified if needed.
 
+- `-H:+PrintAnalysisCallTree` helps to find what classes/methods/fields are used and why, more details in GraalVM [reports documentation](https://github.com/oracle/graal/blob/master/substratevm/REPORTS.md).
+
 ## Feature options
 
 The current options are:
