@@ -26,6 +26,8 @@ These options are enabled by default when using `spring-graal-native` since they
 
 - `-H:+PrintAnalysisCallTree` helps to find what classes/methods/fields are used and why, more details in GraalVM [reports documentation](https://github.com/oracle/graal/blob/master/substratevm/REPORTS.md).
 
+- `-H:+TraceClassInitialization` provides useful information to debug class initialization issues.
+
 ## Feature options
 
 The current options are:
