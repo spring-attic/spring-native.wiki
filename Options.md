@@ -40,7 +40,7 @@ The current options are:
 
 - `-Dspring.graal.skip-logback=true` skips Logback configuration.
 
-- `-Dspring.graal.skip-yaml=true` skips Yaml support from Spring Boot, enabling faster compilation and smaller executables.
+- `-Dspring.graal.remove-yaml-support=true` removes Yaml support from Spring Boot, enabling faster compilation and smaller executables.
 
 - `-Dspring.graal.dump-config=/tmp/dump.txt` dumps the configuration to the specified file.
 
